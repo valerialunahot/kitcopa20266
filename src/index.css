@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', system-ui, sans-serif; background: #FFFDF5; color: #1a2230; }
+
+#oferta { scroll-margin-top: 64px; }
+
+/* Foco acessível */
+a:focus-visible, summary:focus-visible, button:focus-visible {
+  outline: 3px solid #1B249B; outline-offset: 2px; border-radius: 6px;
+}
+
+/* Bandeirinha — elemento de assinatura */
+.bunting { display: flex; height: 22px; overflow: hidden; line-height: 0; }
+.bunting span { flex: 1 0 auto; width: 24px; height: 22px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+/* Confetti hero */
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; top: -20px; width: 9px; height: 9px; opacity: .85; border-radius: 2px; animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(680px) rotate(360deg); } }
+
+/* Pulse no CTA */
+.cta-pulse { animation: pulse 2.2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* WhatsApp mockups */
+.wa { width: 300px; flex: 0 0 300px; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(5,46,26,.18); background: #fff; scroll-snap-align: center; }
+.wa-head { background: #075E54; color: #fff; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+.wa-av { width: 36px; height: 36px; border-radius: 50%; background: #FEDF00; color: #052E1A; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+.wa-body { background: #E5DDD5; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; background-image: radial-gradient(rgba(0,0,0,.03) 1px, transparent 1px); background-size: 14px 14px; }
+.b { max-width: 82%; padding: 7px 10px; border-radius: 12px; font-size: 13.5px; line-height: 1.4; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+.b-in { background: #fff; align-self: flex-start; border-top-left-radius: 2px; }
+.b-out { background: #DCF8C6; align-self: flex-end; border-top-right-radius: 2px; }
+.b time { display: block; font-size: 10px; color: #667; text-align: right; margin-top: 2px; }
+.b time b { color: #34B7F1; font-weight: 700; }
+.b-img { padding: 3px; }
+.b-img img { border-radius: 9px; display: block; width: 100%; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .confetti i, .cta-pulse { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
